@@ -6,7 +6,19 @@
 
 void insertNode(struct Node** p_head, struct Node* position, int data) 
 {
-    // your implementation
+    struct Node* new_node = (struct Node*)malloc(sizeof(struct Node*));
+    if (new_node == NULL) return;
+    new_node->data = data;
+
+    if (p_head == NULL || position ==NULL)
+    {
+        new_node->next = *p_head;
+        *p_head = new_node;
+        return;
+    }
+
+    new_node->next = position->next;
+    position->next = new_node;
 }
 
 void pushBack(struct Node** p_head, int data)
