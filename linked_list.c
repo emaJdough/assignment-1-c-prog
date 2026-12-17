@@ -10,20 +10,39 @@ void insertNode(struct Node** p_head, struct Node* position, int data)
     if (new_node == NULL) return;
     new_node->data = data;
 
-    if (p_head == NULL || position ==NULL)
+    // prev point to node before position
+    struct Node* prev = *p_head;
+    while (prev->next != NULL && prev->next != position)
+    {
+        prev = prev->next;
+    }
+
+    new_node->next = position;
+    prev->next = new_node;
+}
+
+void pushBack(struct Node** p_head, int data)
+{
+    struct Node* new_node = (struct Node*)malloc(sizeof(struct Node));
+    if (new_node == NULL) return;
+    new_node->data = data;
+    new_node->next = NULL;
+
+    // if list empty
+    if (*p_head == NULL)
     {
         new_node->next = *p_head;
         *p_head = new_node;
         return;
     }
 
-    new_node->next = position->next;
-    position->next = new_node;
-}
-
-void pushBack(struct Node** p_head, int data)
-{
-    // your implementation
+    // point to last node
+    struct Node* last = *p_head;
+    while (last->next != NULL)
+    {
+        last = last->next; 
+    }
+    last->next = new_node;
 }
 
 void deleteNode(struct Node** p_head, struct Node* position) 
